@@ -25,7 +25,6 @@
       ];
       darwinSystems = [
         "aarch64-darwin"
-        "x86_64-darwin"
       ];
       allSystems = k0sSystems ++ darwinSystems;
       # nixfmt is Haskell and nixpkgs has no GHC bootstrap for
@@ -35,6 +34,12 @@
         "x86_64-linux"
       ]
       ++ darwinSystems;
+      # QEMU 11 dropped 32-bit host support, so NixOS VM tests cannot
+      # evaluate or run on armv7l-linux.
+      vmTestSystems = [
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
       forAllSystems = lib.genAttrs allSystems;
     in
     {
@@ -83,24 +88,26 @@
             in
             builtins.listToAttrs flatPairs;
         in
-        forAllVersionsAndTests (
-          version: test:
-          pkgs.testers.runNixOSTest {
-            imports = [ ./tests/${test}.nix ];
-            node = {
-              pkgsReadOnly = false;
-            };
-            defaults = {
-              imports = [ self.nixosModules.default ];
-              nixpkgs.overlays = [
-                self.overlays.default
-                (final: prev: {
-                  inherit final;
-                  k0s = prev."${version}";
-                })
-              ];
-            };
-          }
+        lib.optionalAttrs (lib.elem system vmTestSystems) (
+          forAllVersionsAndTests (
+            version: test:
+            pkgs.testers.runNixOSTest {
+              imports = [ ./tests/${test}.nix ];
+              node = {
+                pkgsReadOnly = false;
+              };
+              defaults = {
+                imports = [ self.nixosModules.default ];
+                nixpkgs.overlays = [
+                  self.overlays.default
+                  (final: prev: {
+                    inherit final;
+                    k0s = prev."${version}";
+                  })
+                ];
+              };
+            }
+          )
         )
         // builtins.listToAttrs (
           map (version: {
