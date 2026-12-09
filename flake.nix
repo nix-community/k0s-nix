@@ -25,7 +25,6 @@
       ];
       darwinSystems = [
         "aarch64-darwin"
-        "x86_64-darwin"
       ];
       allSystems = k0sSystems ++ darwinSystems;
       # nixfmt is Haskell and nixpkgs has no GHC bootstrap for
