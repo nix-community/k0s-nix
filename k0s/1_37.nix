@@ -1,17 +1,17 @@
 {
-  version = "1.37.2+k0s.1";
+  version = "1.37.4+k0s.0";
   srcs = {
     armv7l-linux = {
-      url = "https://github.com/k0sproject/k0s/releases/download/v1.37.2+k0s.1/k0s-v1.37.2+k0s.1-arm";
-      hash = "sha256-sl5fjliaNsacAn/qBPvEH2KJP9WPgblXCmCIC5ux5uA=";
+      url = "https://github.com/k0sproject/k0s/releases/download/v1.37.4+k0s.0/k0s-v1.37.4+k0s.0-arm";
+      hash = "sha256-9pXv5tW7N5Uo2N5k2ojYzd5xvvGE9TOnMRBMQdH6kDY=";
     };
     aarch64-linux = {
-      url = "https://github.com/k0sproject/k0s/releases/download/v1.37.2+k0s.1/k0s-v1.37.2+k0s.1-arm64";
-      hash = "sha256-0EQmBB75rAArlX+/Q/w23XNjmBR9t1ifrVNod1O+3VI=";
+      url = "https://github.com/k0sproject/k0s/releases/download/v1.37.4+k0s.0/k0s-v1.37.4+k0s.0-arm64";
+      hash = "sha256-hShmUV55+CQFuQL3mLYuqsN/ppTMYKCt2ZWiCUgndA8=";
     };
     x86_64-linux = {
-      url = "https://github.com/k0sproject/k0s/releases/download/v1.37.2+k0s.1/k0s-v1.37.2+k0s.1-amd64";
-      hash = "sha256-R3DPif9F5DKSgZ9uOgKiWkU7x1DHd/b3rS3jNfP0HfU=";
+      url = "https://github.com/k0sproject/k0s/releases/download/v1.37.4+k0s.0/k0s-v1.37.4+k0s.0-amd64";
+      hash = "sha256-2zZupPiwo24eVfZNduWkLy8zrExOQZ6YEQYOpCASHLQ=";
     };
   };
 }
